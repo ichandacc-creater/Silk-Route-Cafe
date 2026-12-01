@@ -10,6 +10,7 @@
     <title>Your Account | Silk Route Café</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script type="module" src="auth.js"></script>
   </head>
   <body>
     <div class="announcement-bar">
@@ -89,13 +90,48 @@
               <path d="M8 42c0-9 7-15 16-15s16 6 16 15"></path>
             </svg>
           </span>
-          <p class="page-eyebrow">Coming soon</p>
-          <h2>Your account is getting ready.</h2>
-          <p>
-            We’re preparing a secure member experience for saved favourites and café updates.
-            Sign-in is not connected yet, so we won’t ask you for a password here.
-          </p>
-          <a class="button button-primary" href="shop.html">Explore the shop</a>
+          <div data-auth-panel>
+            <p class="page-eyebrow">Welcome back</p>
+            <h2 data-auth-heading>Sign in to your account.</h2>
+            <p>Use your email and password to access your Silk Route Café account.</p>
+            <form class="account-form" data-auth-form>
+              <label for="account-email">Email address</label>
+              <input
+                id="account-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+              <label for="account-password">Password</label>
+              <input
+                id="account-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                minlength="6"
+                required
+              />
+              <button class="text-link account-forgot-link" type="button" data-password-reset>
+                Forgot password?
+              </button>
+              <button class="button button-primary" type="submit" data-auth-submit>
+                Sign in
+              </button>
+              <p class="account-switch">
+                <span data-auth-switch-prompt>New to Silk Route?</span>
+                <button class="text-link" type="button" data-auth-switch>Create an account</button>
+              </p>
+              <p class="form-message" data-auth-message aria-live="polite"></p>
+            </form>
+          </div>
+          <div data-account-session hidden>
+            <p class="page-eyebrow">Your account</p>
+            <h2>You’re signed in.</h2>
+            <p>Signed in as <strong data-account-email></strong></p>
+            <button class="button button-primary" type="button" data-sign-out>Sign out</button>
+            <p class="form-message" data-sign-out-message aria-live="polite"></p>
+          </div>
         </div>
         <div class="account-benefits">
           <article>
@@ -110,6 +146,31 @@
             <h3>Easy visits</h3>
             <p>Find your next reason to stop by Silk Route Café.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="page-shell newsletter-section" aria-labelledby="newsletter-heading">
+        <div class="newsletter-card">
+          <div>
+            <p class="page-eyebrow">A little note from us</p>
+            <h2 id="newsletter-heading">Good things, delivered.</h2>
+            <p>Subscribe for café news, seasonal favourites, and the occasional treat. No spam — just the good stuff.</p>
+          </div>
+          <form class="newsletter-form" data-newsletter-form>
+            <label for="newsletter-email">Your email address</label>
+            <div class="newsletter-input-row">
+              <input
+                id="newsletter-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+              <button class="button button-primary" type="submit">Subscribe</button>
+            </div>
+            <p class="form-message" data-newsletter-message aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>
